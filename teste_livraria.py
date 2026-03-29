@@ -1,3 +1,5 @@
+import unittest
+
 # Importei função que AINDA NÃO EXISTE (o teste vai falhar)
 from livraria import filtrar_livros
 
