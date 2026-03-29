@@ -27,3 +27,15 @@ class TestFiltroLivros(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+    def test_deve_retornar_livros_tecnologia_disponiveis(self):
+        criterios = {"categoria": "Tecnologia", "disponivel": True}
+        resultado = filtrar_livros(self.estoque_mock, criterios)
+
+        # Deve retornar 2 livros (Clean Code e Refactoring)
+        self.assertEqual(len(resultado), 2)
+
+        # Garante que todos os livros retornados estão realmente disponíveis
+        todos_disponiveis = all(livro["disponivel"] for livro in resultado)
+        self.assertTrue(todos_disponiveis)

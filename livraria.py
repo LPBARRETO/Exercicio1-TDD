@@ -1,8 +1,8 @@
 def filtrar_livros(livros, criterios):
-    # Implementação inicial simples (Green) focada apenas em passar no teste atual
-    livros_filtrados = []
-    for livro in livros:
-        if livro.get("categoria") == criterios.get("categoria"):
-            livros_filtrados.append(livro)
+    if not livros or not criterios:
+        return []
 
-    return livros_filtrados
+    return [
+        livro for livro in livros
+        if all(livro.get(chave) == valor for chave, valor in criterios.items())
+    ]
